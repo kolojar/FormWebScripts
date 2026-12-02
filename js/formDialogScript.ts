@@ -745,7 +745,7 @@ export class FormDialogManager {
         }
       },
       [
-        new FormDialogButton("left", "error", GlobalLanguageManager.Translate("dialog.btnCancel", "Cancel"), cancelValue),
+        new FormDialogButton("left", "error", GlobalLanguageManager.Translate("dialog.btnCancel", "Cancel"), cancelValue,true),
         new FormDialogButton("right", "ok", GlobalLanguageManager.Translate("dialog.btnOK", "OK"), () => {
           return dialog?.GetInputValue() as unknown as T;
         }),
