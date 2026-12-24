@@ -107,7 +107,8 @@ export function FormatDateForDateTimeLocalInput(date) {
     const day = date.getDate().toString().padStart(2, '0');
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${year}-${month}-${day}T${hours}:${minutes}`;
+    const seconds = date.getSeconds().toString().padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
 }
 export function ConvertDateTimeToUTC_SQL(date) {
     return date.toISOString().slice(0, 19).replace('T', ' ');
@@ -135,7 +136,7 @@ export function FormatDateTimeStringsToLocalDatetime(className) {
         const date = new Date(element.innerHTML);
         console.log(element.innerHTML, date);
         if (!Number.isNaN(date.getTime())) {
-            element.innerHTML = date.toLocaleString();
+            element.innerHTML = ConvertDateTimeToLocal(date).toLocaleString();
         }
     }
 }
